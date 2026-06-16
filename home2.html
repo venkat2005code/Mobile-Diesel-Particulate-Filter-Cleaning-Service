@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile DPF Cleaning | Owner Operator Solutions</title>
+    <meta name="description"
+        content="Mobile DPF cleaning specifically tailored for owner-operators. Fast, reliable service that comes directly to your rig.">
+
+    <!-- Google Fonts: Outfit (Headings) and Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific overrides for Home 2 (Owner Operator theme) */
+        .hero-home2 {
+            background: radial-gradient(circle at top right, #1e293b 0%, #0f141a 100%);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            transition: var(--trans-fast);
+        }
+
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-primary);
+        }
+
+        .benefit-icon {
+            color: var(--accent-primary);
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                    <path d="M12 2L4 5v7c0 5 7 9.5 8 10V2z" fill="currentColor" stroke="none" />
+                    <line x1="13.5" y1="5" x2="19" y2="5" stroke-width="1.5" opacity="0.8" />
+                    <line x1="13.5" y1="8" x2="20" y2="8" stroke-width="1.5" opacity="0.6" />
+                    <line x1="13.5" y1="11" x2="20" y2="11" stroke-width="1.5" opacity="0.4" />
+                    <line x1="13.5" y1="14" x2="18.5" y2="14" stroke-width="1.5" opacity="0.3" />
+                    <line x1="13.5" y1="17" x2="16" y2="17" stroke-width="1.5" opacity="0.2" />
+                    <line x1="13.5" y1="20" x2="14" y2="20" stroke-width="1.5" opacity="0.1" />
+                </svg>
+                <span class="logo-text">Purific</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="dropdown">
+                        <a href="#home" class="nav-link" style="color: var(--text-primary);">Home <i
+                                data-lucide="chevron-down" class="dropdown-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1 - Fleet</a></li>
+                            <li><a href="home2.html" style="color: var(--accent-primary);">Home 2 - Owner Operator</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="dropdown">
+                        <a href="index.html#dashboard" class="nav-link">Dashboard <i data-lucide="chevron-down"
+                                class="dropdown-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="user-dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <!-- Hamburger (mobile only) -->
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <div class="header-actions">
+                <button id="lang-toggle" class="icon-btn" aria-label="Toggle Layout Direction (LTR/RTL)">
+                    LTR
+                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i data-lucide="sun"></i>
+                </button>
+                <a href="#estimator" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- 1. Hero Section -->
+    <section class="hero hero-home2" id="home"
+        style="background-image: url('https://images.unsplash.com/photo-1649956740093-ff53dee988da?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fERQRiUyMHRydWNrfGVufDB8fDB8fHww');">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">For Owner-Operators</div>
+            <h1 class="hero-title">Keep Your Rig on the Road. <br /><span class="highlight">Not in the Shop.</span></h1>
+            <p class="hero-subtitle">Don't lose days of revenue waiting for a dealership to clean your DPF. We come to
+                your driveway, truck stop, or terminal and clean it in hours.</p>
+            <div class="hero-actions btn-center-wrapper">
+                <a href="#estimator" class="btn btn-primary btn-large">Get Instant Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Cost of Downtime -->
+    <section class="downtime-cost" style="padding: 5rem 2rem; background: var(--bg-dark);">
+        <div class="container">
+            <div class="section-header center">
+                <h2>The True Cost of a Clogged DPF</h2>
+                <p>Every day your truck sits at a dealer is money out of your pocket.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-card glass-panel" style="border-color: rgba(239, 68, 68, 0.3);">
+                    <i data-lucide="trending-down"
+                        style="color: var(--dash-danger); width: 40px; height: 40px; margin-bottom: 1rem;"></i>
+                    <h3>Lost Revenue</h3>
+                    <p>Average owner-operator loses $1,200+ per day when grounded. A 3-day dealer wait costs you $3,600
+                        before the cleaning bill even arrives.</p>
+                </div>
+                <div class="process-card glass-panel" style="border-color: rgba(245, 158, 11, 0.3);">
+                    <i data-lucide="gauge"
+                        style="color: var(--dash-warning); width: 40px; height: 40px; margin-bottom: 1rem;"></i>
+                    <h3>Decreased MPG</h3>
+                    <p>A restricted DPF forces your engine to run constant active regens, burning excess diesel and
+                        destroying your profit margins.</p>
+                </div>
+                <div class="process-card glass-panel" style="border-color: rgba(239, 68, 68, 0.3);">
+                    <i data-lucide="alert-triangle"
+                        style="color: var(--dash-danger); width: 40px; height: 40px; margin-bottom: 1rem;"></i>
+                    <h3>Derate & Towing</h3>
+                    <p>Ignoring the dashboard light leads to a 5mph derate. A heavy-duty tow to the nearest authorized
+                        dealer averages $800.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Transparent Estimator -->
+    <section class="estimator" id="estimator" style="padding: 5rem 2rem; background: var(--bg-surface);">
+        <div class="container">
+            <div class="estimator-wrapper">
+                <div class="estimator-content">
+                    <h2>Transparent Pricing</h2>
+                    <p>Select your vehicle type and filter size for a precise estimate. Stop guessing what the shop will
+                        charge you.</p>
+                    <div class="image-placeholder-wrapper" style="margin-top: 2rem;">
+                        <img src="https://plus.unsplash.com/premium_photo-1676673189320-76524a64684a?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cHJpY2luZ3xlbnwwfHwwfHx8MA%3D%3D"
+                            alt="Mobile DPF Service" class="unsplash-placeholder">
+                    </div>
+                </div>
+                <div class="estimator-card glass-panel" style="background: var(--bg-dark);">
+                    <form id="price-form">
+                        <div class="form-group">
+                            <label>Equipment Type</label>
+                            <select class="custom-select" id="eq-type">
+                                <option value="class8">Class 8 Truck (Semi)</option>
+                                <option value="med">Medium Duty (Box Truck)</option>
+                                <option value="light">Light Duty (Pickup/Van)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Level Required</label>
+                            <select class="custom-select" id="service-level">
+                                <option value="standard">Standard Air Sweep (Preventative)</option>
+                                <option value="premium">Premium Thermal Bake (Restorative)</option>
+                            </select>
+                        </div>
+
+                        <div class="price-result">
+                            <div class="price-label">Estimated Cost:</div>
+                            <div class="price-value" id="price-display">$350</div>
+                        </div>
+
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem;"><i
+                                data-lucide="info" style="width: 14px; height: 14px; vertical-align: middle;"></i>
+                            Estimate includes mobile dispatch within 50 miles of HQ.</p>
+
+                        <button type="button" class="btn btn-primary btn-full">Schedule This Price</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Key Benefits -->
+    <section class="benefits" style="padding: 5rem 2rem; background: var(--bg-dark);">
+        <div class="container">
+            <div class="section-header center">
+                <h2>Designed for the Independent Driver</h2>
+            </div>
+
+            <div class="process-grid" style="grid-template-columns: 1fr 1fr;">
+                <div
+                    style="display: flex; gap: 1rem; align-items: flex-start; background: var(--bg-surface); padding: 2rem; border-radius: var(--border-radius);">
+                    <i data-lucide="home"
+                        style="width: 32px; height: 32px; color: var(--accent-primary); flex-shrink: 0;"></i>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;">We Clean It Where It Sits</h3>
+                        <p style="color: var(--text-secondary); margin: 0;">Resting at home for the weekend? We'll clean
+                            your filter right in your driveway so you're ready to roll on Monday.</p>
+                    </div>
+                </div>
+                <div
+                    style="display: flex; gap: 1rem; align-items: flex-start; background: var(--bg-surface); padding: 2rem; border-radius: var(--border-radius);">
+                    <i data-lucide="wrench"
+                        style="width: 32px; height: 32px; color: var(--accent-primary); flex-shrink: 0;"></i>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;">No Up-Selling</h3>
+                        <p style="color: var(--text-secondary); margin: 0;">Dealerships often push unnecessary
+                            replacements. We specialize purely in cleaning and restoring your existing OEM filter.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Testimonials -->
+    <section class="testimonials" style="padding: 5rem 2rem; background: var(--bg-surface);">
+        <div class="container">
+            <div class="section-header center">
+                <h2>Word on the Highway</h2>
+                <p>What other owner-operators say about Purific.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="glass-panel" style="padding: 2rem;">
+                    <div style="display: flex; color: var(--accent-primary); margin-bottom: 1rem;">
+                        <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i
+                            data-lucide="star"></i><i data-lucide="star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 1.5rem;">"My Peterbilt was throwing codes and burning
+                        fuel. Purific showed up at the TA truck stop while I slept, baked the filter, and I was back on
+                        the road by morning. Saved my week."</p>
+                    <strong>- Dave R., Flatbed Owner-Op</strong>
+                </div>
+                <div class="glass-panel" style="padding: 2rem;">
+                    <div style="display: flex; color: var(--accent-primary); margin-bottom: 1rem;">
+                        <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i
+                            data-lucide="star"></i><i data-lucide="star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 1.5rem;">"Local Kenworth dealer quoted me 4 days and
+                        $3,000 for a replacement. Purific cleaned it in my driveway for a fraction of that. Honest guys,
+                        great service."</p>
+                    <strong>- Mike S., Regional Hauler</strong>
+                </div>
+                <div class="image-placeholder-wrapper" style="min-height: 200px;">
+                    <img src="https://plus.unsplash.com/premium_photo-1752089140057-42d5c7ce2cb1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWJvdXQlMjBQdXJpZmljLnxlbnwwfHwwfHx8MA%3D%3D"
+                        alt="Happy Trucker" class="unsplash-placeholder">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Direct CTA -->
+    <section class="cta-section"
+        style="padding: 6rem 2rem; background: linear-gradient(135deg, #1e293b, #0f172a); text-align: center; border-top: 1px solid var(--border-color); color: #ffffff;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: #ffffff;">Get Back on the Road Fast.</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: rgba(255, 255, 255, 0.85);">Call our 24/7 dispatch line
+                or schedule your driveway service online.</p>
+            <div class="btn-center-wrapper">
+                <a href="tel:18003732532" class="btn btn-secondary btn-large"
+                    style="background: #fff; color: #000; border: none;"><i data-lucide="phone"
+                        style="margin-right: 0.5rem;"></i> Call 1-800-DPF-CLEAN</a>
+                <a href="contact.html#quote" class="btn btn-primary btn-large">Book Service Visit</a>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                            <path d="M12 2L4 5v7c0 5 7 9.5 8 10V2z" fill="currentColor" stroke="none" />
+                            <line x1="13.5" y1="5" x2="19" y2="5" stroke-width="1.5" opacity="0.8" />
+                            <line x1="13.5" y1="8" x2="20" y2="8" stroke-width="1.5" opacity="0.6" />
+                            <line x1="13.5" y1="11" x2="20" y2="11" stroke-width="1.5" opacity="0.4" />
+                            <line x1="13.5" y1="14" x2="18.5" y2="14" stroke-width="1.5" opacity="0.3" />
+                            <line x1="13.5" y1="17" x2="16" y2="17" stroke-width="1.5" opacity="0.2" />
+                            <line x1="13.5" y1="20" x2="14" y2="20" stroke-width="1.5" opacity="0.1" />
+                        </svg>
+                        <span class="logo-text">Purific</span>
+                    </a>
+                    <p class="brand-desc">The industry standard in mobile diesel particulate filter cleaning and fleet
+                        maintenance services.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect width="4" height="12" x="2" y="9" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col links-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col contact-col">
+                    <h4>Contact Info</h4>
+                    <p><i data-lucide="phone"></i> 1-800-DPF-CLEAN</p>
+                    <p><i data-lucide="mail"></i> service@purific.com</p>
+                    <p><i data-lucide="map-pin"></i> 100 Clean Air Blvd, Suite 250, Los Angeles, CA 90025</p>
+                </div>
+                <div class="footer-col newsletter-col">
+                    <h4>Newsletter</h4>
+                    <p class="newsletter-desc">Subscribe to get fleet optimization strategies and DPF care updates
+                        directly to your inbox.</p>
+                    <form class="newsletter-form"
+                        onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required
+                            aria-label="Email address">
+                        <button type="submit" class="newsletter-btn" aria-label="Subscribe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-container">
+                    <p>&copy; 2026 Purific Services. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay" aria-hidden="true"></div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home 1 - Fleet</a></li>
+            <li><a href="home2.html" class="active">Home 2 - Owner Operator</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="user-dashboard.html">User Dashboard</a></li>
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

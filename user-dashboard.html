@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Purific</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <aside class="dash-sidebar" id="dash-sidebar">
+        <a href="index.html" class="dash-logo-area">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="dash-logo-icon">
+                <path d="M12 2L4 5v7c0 5 7 9.5 8 10V2z" fill="currentColor" stroke="none" />
+                <line x1="13.5" y1="5" x2="19" y2="5" stroke-width="1.5" opacity="0.8" />
+                <line x1="13.5" y1="8" x2="20" y2="8" stroke-width="1.5" opacity="0.6" />
+                <line x1="13.5" y1="11" x2="20" y2="11" stroke-width="1.5" opacity="0.4" />
+                <line x1="13.5" y1="14" x2="18.5" y2="14" stroke-width="1.5" opacity="0.3" />
+                <line x1="13.5" y1="17" x2="16" y2="17" stroke-width="1.5" opacity="0.2" />
+                <line x1="13.5" y1="20" x2="14" y2="20" stroke-width="1.5" opacity="0.1" />
+            </svg>
+            Purific
+        </a>
+        <nav class="dash-nav">
+            <a href="#overview" class="dash-nav-item active"><i data-lucide="layout-dashboard"></i> Overview</a>
+            <a href="#fleet" class="dash-nav-item"><i data-lucide="truck"></i> Fleet Overview</a>
+            <a href="#schedule" class="dash-nav-item"><i data-lucide="calendar-plus"></i> Schedule Cleaning</a>
+            <a href="#tracking" class="dash-nav-item"><i data-lucide="map-pin"></i> Live Tracking</a>
+            <a href="#reports" class="dash-nav-item"><i data-lucide="file-bar-chart-2"></i> Diagnostic Reports</a>
+            <a href="#history" class="dash-nav-item"><i data-lucide="history"></i> Maintenance History</a>
+            <a href="#compliance" class="dash-nav-item"><i data-lucide="shield-check"></i> Compliance Docs</a>
+            <a href="#notifications" class="dash-nav-item"><i data-lucide="bell"></i> Notifications</a>
+            <a href="#settings" class="dash-nav-item"><i data-lucide="settings"></i> Profile Settings</a>
+
+            <div class="dash-logout">
+                <a href="index.html" class="dash-nav-item"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+        <!-- Header -->
+        <header class="dash-header">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="dash-btn-icon mobile-menu-toggle" id="mobile-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h1 class="dash-header-title">Client Portal</h1>
+            </div>
+
+            <div class="dash-header-actions">
+                <button class="dash-text-btn" id="dir-toggle">RTL</button>
+                <button class="dash-btn-icon" id="theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="sun"></i>
+                </button>
+            </div>
+        </header>
+
+
+
+        <!-- ================================================================== -->
+        <!-- TEMPLATES (SPA ROUTES)                                             -->
+        <!-- ================================================================== -->
+
+        <!-- 1. Overview Template -->
+        <section id="overview" class="dash-section">
+            <div class="dash-section-title">Dashboard Overview</div>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">Filters Cleaned (YTD)</h3>
+                        <i data-lucide="wind" style="color: var(--dash-info);"></i>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-trend positive"><i data-lucide="trending-up"></i> +12% from last year</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">Active Alerts</h3>
+                        <i data-lucide="alert-triangle" style="color: var(--dash-warning);"></i>
+                    </div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Units requiring immediate service</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">Estimated Savings</h3>
+                        <i data-lucide="dollar-sign" style="color: var(--dash-success);"></i>
+                    </div>
+                    <div class="stat-value">$18,450</div>
+                    <div class="stat-label">Vs. OEM replacement costs</div>
+                </div>
+            </div>
+
+            <!-- Interactive Analytics Charts (4) -->
+            <div class="dash-grid" style="margin-top: 2.5rem;">
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Fleet DPF Health Distribution</h3>
+                    <div style="position: relative; height: 260px; width: 100%;">
+                        <canvas id="user-chart-1"></canvas>
+                    </div>
+                </div>
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Monthly Ash Removed (lbs)</h3>
+                    <div style="position: relative; height: 260px; width: 100%;">
+                        <canvas id="user-chart-2"></canvas>
+                    </div>
+                </div>
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Pre- vs Post-Clean Flow Rate (inHg)</h3>
+                    <div style="position: relative; height: 260px; width: 100%;">
+                        <canvas id="user-chart-3"></canvas>
+                    </div>
+                </div>
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Expenses vs savings ($)</h3>
+                    <div style="position: relative; height: 260px; width: 100%;">
+                        <canvas id="user-chart-4"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h3 class="dash-card-title">Recent Fleet Activity</h3>
+                    <button class="dash-text-btn">View All</button>
+                </div>
+                <div class="dash-table-container">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Unit ID</th>
+                                <th>Service Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>TRK-109</strong></td>
+                                <td>Premium Bake & Clean</td>
+                                <td>Today, 08:30 AM</td>
+                                <td><span class="dash-badge success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TRK-214</strong></td>
+                                <td>Standard Air Clean</td>
+                                <td>Yesterday</td>
+                                <td><span class="dash-badge success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>EXC-45</strong></td>
+                                <td>Emergency Dispatch</td>
+                                <td>Oct 12, 2026</td>
+                                <td><span class="dash-badge warning">In Progress</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Fleet Overview Template -->
+        <section id="fleet" class="dash-section">
+            <div class="dash-section-title">Fleet Status</div>
+
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h3 class="dash-card-title">All Vehicles</h3>
+                    <div class="dash-card-header-flex">
+                        <input type="text" class="dash-input dash-search-input" placeholder="Search Unit ID..."
+                            style="padding: 0.5rem 1rem;">
+                        <button class="dash-btn dash-btn-primary">Add Vehicle</button>
+                    </div>
+                </div>
+                <div class="dash-table-container">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Unit ID / VIN</th>
+                                <th>Make & Model</th>
+                                <th>DPF Health (Est.)</th>
+                                <th>Next Service Due</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>TRK-101</strong><br /><span
+                                        style="color: var(--dash-text-muted); font-size: 0.8rem;">1HGCM82633A00</span>
+                                </td>
+                                <td>Peterbilt 579</td>
+                                <td>
+                                    95%
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 95%; background: var(--dash-success);">
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Dec 15, 2026</td>
+                                <td><button class="dash-text-btn">Details</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TRK-102</strong><br /><span
+                                        style="color: var(--dash-text-muted); font-size: 0.8rem;">1HGDL38923A11</span>
+                                </td>
+                                <td>Freightliner Cascadia</td>
+                                <td>
+                                    62%
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 62%; background: var(--dash-warning);">
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Nov 01, 2026</td>
+                                <td><button class="dash-text-btn">Details</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TRK-103</strong><br /><span
+                                        style="color: var(--dash-text-muted); font-size: 0.8rem;">1HGKV92833A99</span>
+                                </td>
+                                <td>Kenworth T680</td>
+                                <td>
+                                    18%
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 18%; background: var(--dash-danger);">
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><strong>Overdue</strong></td>
+                                <td><button class="dash-btn dash-btn-primary"
+                                        style="padding: 0.35rem 0.75rem; font-size: 0.85rem;">Schedule</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Schedule Template -->
+        <section id="schedule" class="dash-section">
+            <div class="dash-section-title">Schedule Mobile Service</div>
+
+            <div class="dash-grid">
+                <div class="dash-card" style="grid-column: span 2;">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Booking Details</h3>
+                    <form>
+                        <div class="dash-grid" style="gap: 1rem; margin-bottom: 0;">
+                            <div class="dash-form-group">
+                                <label class="dash-label">Select Unit(s)</label>
+                                <select class="dash-select" multiple style="height: 100px;">
+                                    <option value="TRK-102">TRK-102 (Freightliner Cascadia)</option>
+                                    <option value="TRK-103">TRK-103 (Kenworth T680) - Critical</option>
+                                    <option value="EXC-45">EXC-45 (Caterpillar Excavator)</option>
+                                </select>
+                            </div>
+                            <div class="dash-form-group">
+                                <label class="dash-label">Service Type</label>
+                                <select class="dash-select">
+                                    <option>Premium Bake & Clean (12 Hours)</option>
+                                    <option>Standard Air Clean (3 Hours)</option>
+                                    <option>Emergency Roadside Dispatch</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="dash-grid" style="gap: 1rem; margin-bottom: 0;">
+                            <div class="dash-form-group">
+                                <label class="dash-label">Preferred Date</label>
+                                <input type="date" class="dash-input">
+                            </div>
+                            <div class="dash-form-group">
+                                <label class="dash-label">Location</label>
+                                <input type="text" class="dash-input" placeholder="Yard Address or Highway Marker">
+                            </div>
+                        </div>
+                        <div class="dash-form-group">
+                            <label class="dash-label">Additional Notes</label>
+                            <textarea class="dash-textarea"
+                                placeholder="Provide gate codes, specific truck location in yard, etc."
+                                rows="3"></textarea>
+                        </div>
+                        <div class="btn-center-wrapper">
+                            <button type="button" class="dash-btn dash-btn-primary">Confirm Booking</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Upcoming Scheduled Services</h3>
+                    <div class="timeline-item">
+                        <div class="timeline-time">Oct 20, 2026 - 08:00 AM</div>
+                        <div class="timeline-content">
+                            <h4>TRK-102</h4>
+                            <p>Standard Air Clean at Main Yard</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">Oct 25, 2026 - 06:00 PM</div>
+                        <div class="timeline-content">
+                            <h4>EXC-45</h4>
+                            <p>Premium Bake & Clean at Construction Site Alpha</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Tracking Template -->
+        <section id="tracking" class="dash-section">
+            <div class="dash-section-title">Live Service Tracking</div>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">Job Status: <span class="dash-accent">Active</span></h3>
+                        <span class="dash-badge warning">Unit: TRK-103</span>
+                    </div>
+                    <div class="dash-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-time">08:15 AM</div>
+                            <div class="timeline-content">
+                                <h4>Service Requested</h4>
+                                <p>Emergency dispatch initiated by fleet manager.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-time">08:30 AM</div>
+                            <div class="timeline-content">
+                                <h4>Technician Dispatched</h4>
+                                <p>Van #42 (Driver: Mike S.) is en route to your location.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item active">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-time">Current Status (ETA: 15 mins)</div>
+                            <div class="timeline-content">
+                                <h4 style="color: var(--dash-accent);">Arriving at Location</h4>
+                                <p>Technician is 5 miles away from I-95 Mile Marker 104.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" style="opacity: 0.5;">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-time">Pending</div>
+                            <div class="timeline-content">
+                                <h4>Filter Removal & Inspection</h4>
+                            </div>
+                        </div>
+                        <div class="timeline-item" style="opacity: 0.5;">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-time">Pending</div>
+                            <div class="timeline-content">
+                                <h4>Cleaning Process</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card" style="padding: 0; overflow: hidden; position: relative;">
+                    <!-- Map Placeholder -->
+                    <div id="map" style="width: 100%; height: 100%; min-height: 400px; z-index: 1;"></div>
+                    <div
+                        style="position: absolute; bottom: 1.5rem; left: 1.5rem; z-index: 10; background: var(--dash-bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--dash-border); box-shadow: 0 10px 15px rgba(0,0,0,0.3);">
+                        <div style="font-weight: 600; margin-bottom: 0.25rem;">Van #42 Info</div>
+                        <div style="font-size: 0.85rem; color: var(--dash-text-secondary);"><i data-lucide="phone"
+                                style="width: 12px; height: 12px;"></i> Tech: Mike S. (555-0192)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Reports Template -->
+        <section id="reports" class="dash-section">
+            <div class="dash-section-title">Diagnostic Reports</div>
+
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h3 class="dash-card-title">Flow Test Data & Analysis</h3>
+                    <button class="dash-btn dash-btn-primary"><i data-lucide="download"
+                            style="width: 16px; height: 16px; margin-right: 0.5rem; vertical-align: middle;"></i> Bulk
+                        Export</button>
+                </div>
+
+                <div class="dash-grid" style="margin-top: 1rem;">
+                    <div class="dash-card" style="background: var(--dash-bg-main);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div>
+                                <h4 style="margin: 0; font-size: 1.1rem;">TRK-109 (Oct 14, 2026)</h4>
+                                <p style="margin: 0; font-size: 0.85rem; color: var(--dash-text-secondary);">Premium
+                                    Bake &
+                                    Clean</p>
+                            </div>
+                            <i data-lucide="file-check" style="color: var(--dash-success);"></i>
+                        </div>
+                        <div
+                            style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            <span>Pre-Clean Flow:</span> <strong style="color: var(--dash-danger);">2.1 inHg</strong>
+                        </div>
+                        <div
+                            style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 1rem;">
+                            <span>Post-Clean Flow:</span> <strong style="color: var(--dash-success);">0.4 inHg</strong>
+                        </div>
+                        <button class="dash-text-btn" style="width: 100%; text-align: center;"><i data-lucide="eye"
+                                style="width: 16px; height: 16px; vertical-align: middle; margin-right: 0.25rem;"></i>
+                            View
+                            Full PDF</button>
+                    </div>
+
+                    <div class="dash-card" style="background: var(--dash-bg-main);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div>
+                                <h4 style="margin: 0; font-size: 1.1rem;">TRK-214 (Oct 13, 2026)</h4>
+                                <p style="margin: 0; font-size: 0.85rem; color: var(--dash-text-secondary);">Standard
+                                    Air
+                                    Clean</p>
+                            </div>
+                            <i data-lucide="file-check" style="color: var(--dash-success);"></i>
+                        </div>
+                        <div
+                            style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            <span>Pre-Clean Flow:</span> <strong style="color: var(--dash-warning);">1.2 inHg</strong>
+                        </div>
+                        <div
+                            style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 1rem;">
+                            <span>Post-Clean Flow:</span> <strong style="color: var(--dash-success);">0.5 inHg</strong>
+                        </div>
+                        <button class="dash-text-btn" style="width: 100%; text-align: center;"><i data-lucide="eye"
+                                style="width: 16px; height: 16px; vertical-align: middle; margin-right: 0.25rem;"></i>
+                            View
+                            Full PDF</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. History Template -->
+        <section id="history" class="dash-section">
+            <div class="dash-section-title">Maintenance History</div>
+
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h3 class="dash-card-title">Service Logs</h3>
+                    <input type="text" class="dash-input dash-search-input" placeholder="Filter by Unit ID or Date..."
+                        style="padding: 0.5rem 1rem;">
+                </div>
+                <div class="dash-table-container">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Service ID</th>
+                                <th>Unit ID</th>
+                                <th>Date</th>
+                                <th>Service Type</th>
+                                <th>Technician</th>
+                                <th>Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#INV-8821</td>
+                                <td><strong>TRK-109</strong></td>
+                                <td>Oct 14, 2026</td>
+                                <td>Premium Bake</td>
+                                <td>Mike S.</td>
+                                <td>$525.00</td>
+                            </tr>
+                            <tr>
+                                <td>#INV-8810</td>
+                                <td><strong>TRK-214</strong></td>
+                                <td>Oct 13, 2026</td>
+                                <td>Air Sweep</td>
+                                <td>Dave R.</td>
+                                <td>$250.00</td>
+                            </tr>
+                            <tr>
+                                <td>#INV-8642</td>
+                                <td><strong>TRK-092</strong></td>
+                                <td>Sep 02, 2026</td>
+                                <td>Premium Bake</td>
+                                <td>John M.</td>
+                                <td>$525.00</td>
+                            </tr>
+                            <tr>
+                                <td>#INV-8100</td>
+                                <td><strong>TRK-101</strong></td>
+                                <td>Jun 15, 2026</td>
+                                <td>Air Sweep</td>
+                                <td>Dave R.</td>
+                                <td>$250.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Compliance Template -->
+        <section id="compliance" class="dash-section">
+            <div class="dash-section-title">Compliance Documents</div>
+            <p style="color: var(--dash-text-secondary); margin-bottom: 2rem;">Ensure your fleet meets state and federal
+                emissions standards with verified cleaning certificates.</p>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">EPA/CARB Certificates</h3>
+                    </div>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--dash-border);">
+                            <div>
+                                <div style="font-weight: 600;">TRK-109 Certificate of Cleaning</div>
+                                <div style="font-size: 0.85rem; color: var(--dash-text-secondary);">Issued: Oct 14, 2026
+                                </div>
+                            </div>
+                            <button class="dash-btn-icon"><i data-lucide="download"></i></button>
+                        </li>
+                        <li
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--dash-border);">
+                            <div>
+                                <div style="font-weight: 600;">TRK-214 Certificate of Cleaning</div>
+                                <div style="font-size: 0.85rem; color: var(--dash-text-secondary);">Issued: Oct 13, 2026
+                                </div>
+                            </div>
+                            <button class="dash-btn-icon"><i data-lucide="download"></i></button>
+                        </li>
+                        <li
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
+                            <div>
+                                <div style="font-weight: 600;">Fleet Annual Compliance Summary (2025)</div>
+                                <div style="font-size: 0.85rem; color: var(--dash-text-secondary);">Generated: Jan 01,
+                                    2026
+                                </div>
+                            </div>
+                            <button class="dash-btn-icon"><i data-lucide="download"></i></button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1rem;">Compliance Health Status</h3>
+                    <div style="text-align: center; padding: 2rem 0;">
+                        <i data-lucide="shield-check"
+                            style="width: 64px; height: 64px; color: var(--dash-success); margin-bottom: 1rem;"></i>
+                        <h2 style="margin: 0 0 0.5rem 0;">100% Compliant</h2>
+                        <p style="color: var(--dash-text-secondary); margin: 0;">All active vehicles have up-to-date DPF
+                            cleaning records required for DOT inspections.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Notifications Template -->
+        <section id="notifications" class="dash-section">
+            <div class="dash-section-title">System Notifications</div>
+
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h3 class="dash-card-title">Recent Alerts</h3>
+                    <button class="dash-text-btn">Mark All Read</button>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <!-- Unread -->
+                    <div
+                        style="background: var(--dash-accent-light); border-left: 4px solid var(--dash-accent); padding: 1rem; border-radius: 4px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: var(--dash-text-primary);"><i data-lucide="alert-circle"
+                                    style="width: 16px; height: 16px; vertical-align: middle; margin-right: 0.5rem;"></i>Service
+                                Overdue: TRK-103</strong>
+                            <span style="font-size: 0.85rem; color: var(--dash-text-secondary);">2 hours ago</span>
+                        </div>
+                        <p style="margin: 0; font-size: 0.95rem; color: var(--dash-text-primary);">TRK-103 has exceeded
+                            150,000 miles since last DPF clean. Schedule service immediately to prevent derating.</p>
+                    </div>
+
+                    <!-- Read -->
+                    <div
+                        style="background: var(--dash-bg-main); border-left: 4px solid var(--dash-success); padding: 1rem; border-radius: 4px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: var(--dash-text-secondary);"><i data-lucide="check-circle"
+                                    style="width: 16px; height: 16px; vertical-align: middle; margin-right: 0.5rem;"></i>Service
+                                Completed: TRK-109</strong>
+                            <span style="font-size: 0.85rem; color: var(--dash-text-muted);">1 day ago</span>
+                        </div>
+                        <p style="margin: 0; font-size: 0.95rem; color: var(--dash-text-secondary);">Premium Bake &
+                            Clean
+                            completed successfully. Flow test PDF is now available in reports.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Settings Template -->
+        <section id="settings" class="dash-section">
+            <div class="dash-section-title">Profile Settings</div>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Company Details</h3>
+                    <form>
+                        <div class="dash-form-group">
+                            <label class="dash-label">Company Name</label>
+                            <input type="text" class="dash-input" value="Midwest Freight Logistics">
+                        </div>
+                        <div class="dash-form-group">
+                            <label class="dash-label">DOT Number</label>
+                            <input type="text" class="dash-input" value="US DOT 1234567">
+                        </div>
+                        <div class="dash-form-group">
+                            <label class="dash-label">Primary Address</label>
+                            <input type="text" class="dash-input" value="1400 Transport Way, Chicago, IL 60601">
+                        </div>
+                        <div class="btn-center-wrapper">
+                            <button type="button" class="dash-btn dash-btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Notification Preferences</h3>
+                    <form>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--dash-border);">
+                            <div>
+                                <div style="font-weight: 500;">Email Alerts</div>
+                                <div style="font-size: 0.85rem; color: var(--dash-text-secondary);">Receive PDFs and
+                                    invoices via email</div>
+                            </div>
+                            <input type="checkbox" checked style="width: 20px; height: 20px;">
+                        </div>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--dash-border);">
+                            <div>
+                                <div style="font-weight: 500;">SMS Dispatch Updates</div>
+                                <div style="font-size: 0.85rem; color: var(--dash-text-secondary);">Get texts when a
+                                    tech is
+                                    en route</div>
+                            </div>
+                            <input type="checkbox" checked style="width: 20px; height: 20px;">
+                        </div>
+                        <div
+                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                            <div>
+                                <div style="font-weight: 500;">Maintenance Reminders</div>
+                                <div style="font-size: 0.85rem; color: var(--dash-text-secondary);">Automated alerts
+                                    when
+                                    filters hit 90% capacity</div>
+                            </div>
+                            <input type="checkbox" checked style="width: 20px; height: 20px;">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+    <script src="dashboard-charts.js"></script>
+</body>
+
+</html>

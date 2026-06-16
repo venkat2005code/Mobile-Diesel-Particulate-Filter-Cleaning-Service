@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Purific</title>
+    <meta name="description"
+        content="Get in touch with Purific to schedule your mobile diesel particulate filter cleaning or for emergency roadside service.">
+
+    <!-- Google Fonts: Outfit (Headings) and Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .contact-section {
+            padding: var(--section-pad);
+            background-color: var(--bg-surface);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            padding-right: 2rem;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-block {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-text h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-text p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 0;
+            line-height: 1.4;
+        }
+
+        .contact-form-container {
+            background: var(--bg-dark);
+            padding: 3rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        textarea.custom-input {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+  <path d="M12 2L4 5v7c0 5 7 9.5 8 10V2z" fill="currentColor" stroke="none" />
+  <line x1="13.5" y1="5" x2="19" y2="5" stroke-width="1.5" opacity="0.8" />
+  <line x1="13.5" y1="8" x2="20" y2="8" stroke-width="1.5" opacity="0.6" />
+  <line x1="13.5" y1="11" x2="20" y2="11" stroke-width="1.5" opacity="0.4" />
+  <line x1="13.5" y1="14" x2="18.5" y2="14" stroke-width="1.5" opacity="0.3" />
+  <line x1="13.5" y1="17" x2="16" y2="17" stroke-width="1.5" opacity="0.2" />
+  <line x1="13.5" y1="20" x2="14" y2="20" stroke-width="1.5" opacity="0.1" />
+</svg>
+                <span class="logo-text">Purific</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="dropdown">
+                        <a href="index.html" class="nav-link">Home <i data-lucide="chevron-down"
+                                class="dropdown-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1 - Fleet</a></li>
+                            <li><a href="home2.html">Home 2 - Owner Operator</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="contact.html" class="nav-link" style="color: var(--accent-primary);">Contact</a></li>
+                    <li class="dropdown">
+                        <a href="index.html#dashboard" class="nav-link">Dashboard <i data-lucide="chevron-down"
+                                class="dropdown-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="user-dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <!-- Hamburger (mobile only) -->
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <div class="header-actions">
+                <button id="lang-toggle" class="icon-btn" aria-label="Toggle Layout Direction (LTR/RTL)">
+                    LTR
+                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i data-lucide="sun"></i>
+                </button>
+                <a href="#quote" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- 1. Hero Section (Contact) -->
+    <section class="hero-contact hero" style="background-image: url('https://images.unsplash.com/photo-1613758465361-f405e25854cf?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TGV0J3MlMjBHZXQlMjBZb3UlMjBSb2xsaW5nJTIwT3VyJTIwZGlzcGF0Y2glMjB0ZWFtJTIwaXMlMjBzdGFuZGluZyUyMGJ5LiUyMFJlYWNoJTIwb3V0JTIwZm9yJTIwdm9sdW1lJTIwZmxlZXQlMjBwcmljaW5nJTIwb3IlMjBlbWVyZ2VuY3klMjByb2Fkc2lkZSUyMHNlcnZpY2UufGVufDB8fDB8fHww');">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content" style="margin: 0 auto;">
+            <h1 class="hero-title" style="font-size: 3.5rem; margin-bottom: 1rem;">Let's Get You <span class="highlight">Rolling</span></h1>
+            <p class="hero-subtitle" style="max-width: 700px; margin: 0 auto;">Our dispatch team is standing by. Reach out for volume fleet pricing or emergency roadside service.</p>
+        </div>
+    </section>
+
+    <!-- 2. Contact Methods -->
+    <section class="contact-methods" style="padding: 5rem 2rem; background: var(--bg-surface);">
+        <div class="container">
+            <div class="process-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="glass-panel" style="text-align: center; padding: 2.5rem 2rem;">
+                    <i data-lucide="phone-call" style="width: 48px; height: 48px; color: var(--accent-primary); margin-bottom: 1.5rem;"></i>
+                    <h3 style="margin-bottom: 0.5rem;">Call Dispatch</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Available Monday to Saturday, 6AM to 8PM.</p>
+                    <a href="tel:18003732532" style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); text-decoration: none;">1-800-DPF-CLEAN</a>
+                </div>
+                <div class="glass-panel" style="text-align: center; padding: 2.5rem 2rem;">
+                    <i data-lucide="mail" style="width: 48px; height: 48px; color: var(--accent-primary); margin-bottom: 1.5rem;"></i>
+                    <h3 style="margin-bottom: 0.5rem;">Email Operations</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">For fleet contracts and general inquiries.</p>
+                    <a href="mailto:dispatch@purific.com" style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); text-decoration: none;">dispatch@purific.com</a>
+                </div>
+                <div class="glass-panel" style="text-align: center; padding: 2.5rem 2rem;">
+                    <i data-lucide="calendar-clock" style="width: 48px; height: 48px; color: var(--accent-primary); margin-bottom: 1.5rem;"></i>
+                    <h3 style="margin-bottom: 0.5rem;">Operating Hours</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Mon-Fri: 6:00 AM - 8:00 PM</p>
+                    <p style="color: var(--text-secondary); margin-bottom: 0;">Sat: 8:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Contact Form -->
+    <section class="contact-form-section" id="quote" style="padding: 5rem 2rem; background: var(--bg-dark);">
+        <div class="container">
+            <div class="process-grid" style="grid-template-columns: 1fr 1fr; align-items: stretch;">
+                <div style="padding-right: 2rem;">
+                    <h2 style="margin-bottom: 1rem;">Send Us a Message</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Fill out the form with your fleet size and location, and an account manager will get back to you within 2 hours.</p>
+                    <form class="glass-panel" style="padding: 2rem;">
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Full Name</label>
+                            <input type="text" class="custom-select" style="width: 100%; background: var(--bg-dark);" placeholder="John Doe">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Email Address</label>
+                            <input type="email" class="custom-select" style="width: 100%; background: var(--bg-dark);" placeholder="john@freight.com">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Service Needed</label>
+                            <select class="custom-select" style="width: 100%; background: var(--bg-dark);">
+                                <option>Fleet Consultation</option>
+                                <option>Single Truck Service</option>
+                                <option>Partnership Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Message</label>
+                            <textarea class="custom-select" style="width: 100%; background: var(--bg-dark); height: 120px;" placeholder="How can we help?"></textarea>
+                        </div>
+                        <button type="button" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+                    </form>
+                </div>
+                <div class="image-placeholder-wrapper" style="border-radius: var(--border-radius); min-height: 450px; width: 100%;">
+                    <img src="https://plus.unsplash.com/premium_photo-1682309526815-efe5d6225117?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8U2VuZCUyMFVzJTIwYSUyME1lc3NhZ2V8ZW58MHx8MHx8fDA%3D" alt="Customer Support" class="unsplash-placeholder">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Emergency Dispatch Info -->
+    <section class="emergency-info" style="padding: 5rem 2rem; background: var(--bg-surface);">
+        <div class="container" style="max-width: 800px; text-align: center;">
+            <div style="display: inline-block; padding: 1rem; border-radius: 50%; background: rgba(239, 68, 68, 0.1); margin-bottom: 1.5rem;">
+                <i data-lucide="alert-triangle" style="width: 48px; height: 48px; color: var(--dash-danger);"></i>
+            </div>
+            <h2 style="margin-bottom: 1.5rem;">Stuck in Derate? Need Emergency Service?</h2>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">If your truck is actively derated on the side of the highway or at a weigh station, do not use the contact form. Call our emergency hotline directly for immediate priority dispatch.</p>
+            <div class="btn-center-wrapper">
+                <a href="tel:911" class="btn btn-secondary btn-large" style="background: var(--dash-danger); border-color: var(--dash-danger); color: #fff;">Call Emergency Dispatch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Headquarters Location -->
+    <section class="headquarters" style="padding: 5rem 2rem; background: var(--bg-dark);">
+        <div class="container">
+            <div class="section-header center">
+                <h2>Our Operations Hub</h2>
+            </div>
+            
+            <div class="process-grid" style="grid-template-columns: 1fr 2fr;">
+                <div class="glass-panel" style="padding: 2rem;">
+                    <i data-lucide="map-pin" style="width: 32px; height: 32px; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+                    <h3 style="margin-bottom: 1rem;">Main Headquarters</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.25rem;">1400 Industrial Parkway</p>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.25rem;">Suite 100</p>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Detroit, MI 48201</p>
+                    
+                    <h4 style="margin-bottom: 0.5rem;">Walk-ins?</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">We are a 100% mobile service company. While our HQ handles dispatch and admin, no cleaning services are performed on-site.</p>
+                </div>
+                <div class="image-placeholder-wrapper" style="border-radius: var(--border-radius);">
+                    <img src="https://plus.unsplash.com/premium_photo-1661883080934-5ecf715e9302?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8T3VyJTIwT3BlcmF0aW9ucyUyMEh1YnxlbnwwfHwwfHx8MA%3D%3D" alt="Map Location" class="unsplash-placeholder">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Social & Community -->
+    <section class="social-community" style="padding: 5rem 2rem; background: var(--bg-surface); text-align: center;">
+        <div class="container">
+            <h2 style="margin-bottom: 1.5rem;">Join the Community</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">Follow us on social media for tech tips, maintenance schedules, and behind-the-scenes looks at our mobile rigs.</p>
+        </div>
+    </section>
+
+
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <a href="index.html" class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                        <path d="M12 2L4 5v7c0 5 7 9.5 8 10V2z" fill="currentColor" stroke="none" />
+                        <line x1="13.5" y1="5" x2="19" y2="5" stroke-width="1.5" opacity="0.8" />
+                        <line x1="13.5" y1="8" x2="20" y2="8" stroke-width="1.5" opacity="0.6" />
+                        <line x1="13.5" y1="11" x2="20" y2="11" stroke-width="1.5" opacity="0.4" />
+                        <line x1="13.5" y1="14" x2="18.5" y2="14" stroke-width="1.5" opacity="0.3" />
+                        <line x1="13.5" y1="17" x2="16" y2="17" stroke-width="1.5" opacity="0.2" />
+                        <line x1="13.5" y1="20" x2="14" y2="20" stroke-width="1.5" opacity="0.1" />
+                    </svg>
+                    <span class="logo-text">Purific</span>
+                </a>
+                <p class="brand-desc">The industry standard in mobile diesel particulate filter cleaning and fleet maintenance services.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect width="4" height="12" x="2" y="9"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col links-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact-col">
+                <h4>Contact Info</h4>
+                <p><i data-lucide="phone"></i> 1-800-DPF-CLEAN</p>
+                <p><i data-lucide="mail"></i> service@purific.com</p>
+                <p><i data-lucide="map-pin"></i> 100 Clean Air Blvd, Suite 250, Los Angeles, CA 90025</p>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h4>Newsletter</h4>
+                <p class="newsletter-desc">Subscribe to get fleet optimization strategies and DPF care updates directly to your inbox.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email address">
+                    <button type="submit" class="newsletter-btn" aria-label="Subscribe">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 Purific Services. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay" aria-hidden="true"></div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home 1 - Fleet</a></li>
+            <li><a href="home2.html">Home 2 - Owner Operator</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            <li><a href="user-dashboard.html">User Dashboard</a></li>
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dispatch | Purific</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .admin-sidebar {
+            background-color: #0b0f13;
+            /* Slightly darker to distinguish from user */
+        }
+
+        body.light-mode .admin-sidebar {
+            background-color: #f1f5f9;
+        }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <aside class="dash-sidebar admin-sidebar" id="dash-sidebar">
+        <a href="index.html" class="dash-logo-area">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="dash-logo-icon">
+                <path d="M12 2L4 5v7c0 5 7 9.5 8 10V2z" fill="currentColor" stroke="none" />
+                <line x1="13.5" y1="5" x2="19" y2="5" stroke-width="1.5" opacity="0.8" />
+                <line x1="13.5" y1="8" x2="20" y2="8" stroke-width="1.5" opacity="0.6" />
+                <line x1="13.5" y1="11" x2="20" y2="11" stroke-width="1.5" opacity="0.4" />
+                <line x1="13.5" y1="14" x2="18.5" y2="14" stroke-width="1.5" opacity="0.3" />
+                <line x1="13.5" y1="17" x2="16" y2="17" stroke-width="1.5" opacity="0.2" />
+                <line x1="13.5" y1="20" x2="14" y2="20" stroke-width="1.5" opacity="0.1" />
+            </svg>
+            Purific Admin
+        </a>
+        <nav class="dash-nav">
+            <a href="#admin-overview" class="dash-nav-item active"><i data-lucide="layout-dashboard"></i> Overview</a>
+            <a href="#admin-customers" class="dash-nav-item"><i data-lucide="users"></i> Customers</a>
+            <a href="#admin-trucks" class="dash-nav-item"><i data-lucide="truck"></i> Truck DB</a>
+            <a href="#admin-requests" class="dash-nav-item"><i data-lucide="clipboard-list"></i> Service Requests</a>
+            <a href="#admin-techs" class="dash-nav-item"><i data-lucide="hard-hat"></i> Technicians</a>
+            <a href="#admin-vans" class="dash-nav-item"><i data-lucide="navigation"></i> Van Tracking</a>
+            <a href="#admin-diagnostic" class="dash-nav-item"><i data-lucide="activity"></i> Diagnostic Center</a>
+            <a href="#admin-compliance" class="dash-nav-item"><i data-lucide="shield-check"></i> Compliance</a>
+            <a href="#admin-analytics" class="dash-nav-item"><i data-lucide="bar-chart-3"></i> Analytics</a>
+            <a href="#admin-notifications" class="dash-nav-item"><i data-lucide="bell"></i> Dispatch Alerts</a>
+            <a href="#admin-settings" class="dash-nav-item"><i data-lucide="settings"></i> Settings</a>
+
+            <div class="dash-logout">
+                <a href="index.html" class="dash-nav-item"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+        <!-- Header -->
+        <header class="dash-header">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="dash-btn-icon mobile-menu-toggle" id="mobile-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h1 class="dash-header-title">Dispatch & Operations Center</h1>
+            </div>
+
+            <div class="dash-header-actions">
+                <button class="dash-text-btn" id="dir-toggle">RTL</button>
+                <button class="dash-btn-icon" id="theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="sun"></i>
+                </button>
+            </div>
+        </header>
+
+
+        <!-- ================================================================== -->
+        <!-- ADMIN TEMPLATES (SPA ROUTES)                                       -->
+        <!-- ================================================================== -->
+
+        <!-- 1. Admin Overview Template -->
+        <section id="admin-overview" class="dash-section">
+            <div class="dash-section-title">Operations Overview</div>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">Active Techs</h3>
+                        <i data-lucide="hard-hat" style="color: var(--dash-info);"></i>
+                    </div>
+                    <div class="stat-value">14 / 18</div>
+                    <div class="stat-label">In the field today</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">Pending Jobs</h3>
+                        <i data-lucide="clipboard-list" style="color: var(--dash-warning);"></i>
+                    </div>
+                    <div class="stat-value">27</div>
+                    <div class="stat-label">3 Emergency Dispatches</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">Today's Revenue</h3>
+                        <i data-lucide="dollar-sign" style="color: var(--dash-success);"></i>
+                    </div>
+                    <div class="stat-value">$12,450</div>
+                    <div class="stat-trend positive"><i data-lucide="trending-up"></i> +4% vs target</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3 class="dash-card-title">Completed (Today)</h3>
+                        <i data-lucide="check-circle" style="color: var(--dash-success);"></i>
+                    </div>
+                    <div class="stat-value">19</div>
+                    <div class="stat-label">Filters successfully baked/purged</div>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Live Dispatch Queue</h3>
+                <div class="dash-table-container">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Job ID</th>
+                                <th>Customer</th>
+                                <th>Unit Type</th>
+                                <th>Assigned Tech</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#JOB-9921</td>
+                                <td>Midwest Freight</td>
+                                <td>Premium Bake</td>
+                                <td>Mike S. (Van 42)</td>
+                                <td><span class="dash-badge info">En Route</span></td>
+                            </tr>
+                            <tr>
+                                <td>#JOB-9922</td>
+                                <td>Independent - John Doe</td>
+                                <td>Air Sweep</td>
+                                <td>Dave R. (Van 11)</td>
+                                <td><span class="dash-badge success">Cleaning</span></td>
+                            </tr>
+                            <tr>
+                                <td>#JOB-9923</td>
+                                <td>Apex Construction</td>
+                                <td>Emergency Response</td>
+                                <td>Unassigned</td>
+                                <td><span class="dash-badge danger">Pending Dispatch</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Customer Management -->
+        <section id="admin-customers" class="dash-section">
+            <div class="dash-section-title">Customer CRM</div>
+
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h3 class="dash-card-title">Active Accounts</h3>
+                    <div class="dash-card-header-flex">
+                        <input type="text" class="dash-input dash-search-input" placeholder="Search accounts..."
+                            style="padding: 0.5rem 1rem;">
+                        <button class="dash-btn dash-btn-primary">New Account</button>
+                    </div>
+                </div>
+                <div class="dash-table-container">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Company Name</th>
+                                <th>Primary Contact</th>
+                                <th>Fleet Size</th>
+                                <th>Total Spend (YTD)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Midwest Freight Logistics</strong></td>
+                                <td>john@midwestfreight.com</td>
+                                <td>42 Units</td>
+                                <td>$18,450.00</td>
+                                <td><button class="dash-text-btn">Manage</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Apex Construction</strong></td>
+                                <td>sarah@apexbuild.com</td>
+                                <td>14 Units</td>
+                                <td>$6,200.00</td>
+                                <td><button class="dash-text-btn">Manage</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Independent - R. Smith</strong></td>
+                                <td>smithtrucking@gmail.com</td>
+                                <td>1 Unit</td>
+                                <td>$525.00</td>
+                                <td><button class="dash-text-btn">Manage</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Truck Database -->
+        <section id="admin-trucks" class="dash-section">
+            <div class="dash-section-title">Master Vehicle Database</div>
+
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h3 class="dash-card-title">Registered DPF Units</h3>
+                    <input type="text" class="dash-input dash-search-input" placeholder="VIN or Unit ID..."
+                        style="padding: 0.5rem 1rem;">
+                </div>
+                <div class="dash-table-container">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Unit ID / VIN</th>
+                                <th>Customer</th>
+                                <th>Last Cleaned</th>
+                                <th>Est. Capacity</th>
+                                <th>Filter Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>TRK-109</strong><br /><span
+                                        style="color: var(--dash-text-muted); font-size: 0.8rem;">1HGCM826...</span>
+                                </td>
+                                <td>Midwest Freight</td>
+                                <td>Oct 14, 2026</td>
+                                <td>98% (Clean)</td>
+                                <td>Cummins ISX15</td>
+                            </tr>
+                            <tr>
+                                <td><strong>EXC-45</strong><br /><span
+                                        style="color: var(--dash-text-muted); font-size: 0.8rem;">CAT992...</span></td>
+                                <td>Apex Construction</td>
+                                <td>Mar 02, 2025</td>
+                                <td>15% (Critical)</td>
+                                <td>CAT Off-Road</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Service Requests -->
+        <section id="admin-requests" class="dash-section">
+            <div class="dash-section-title">Service Requests Kanban</div>
+
+            <div class="dash-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <!-- Column 1 -->
+                <div
+                    style="background: var(--dash-bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--dash-border);">
+                    <h4 style="margin-top: 0; color: var(--dash-danger);">Unassigned (3)</h4>
+
+                    <div
+                        style="background: var(--dash-bg-main); border: 1px solid var(--dash-danger); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong>Emergency - Apex</strong>
+                            <span style="font-size: 0.8rem; color: var(--dash-text-secondary);">10 mins ago</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--dash-text-secondary); margin-bottom: 1rem;">Derated on
+                            I-95. Needs immediate air sweep.</p>
+                        <button class="dash-btn dash-btn-primary"
+                            style="width: 100%; padding: 0.5rem; font-size: 0.85rem;">Assign Tech</button>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div
+                    style="background: var(--dash-bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--dash-border);">
+                    <h4 style="margin-top: 0; color: var(--dash-info);">Dispatched (1)</h4>
+
+                    <div
+                        style="background: var(--dash-bg-main); border: 1px solid var(--dash-border); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong>Premium - Midwest</strong>
+                            <span style="font-size: 0.8rem; color: var(--dash-text-secondary);">Tech: Mike S.</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--dash-text-secondary); margin-bottom: 0;">ETA: 15 mins
+                            to
+                            yard.</p>
+                    </div>
+                </div>
+
+                <!-- Column 3 -->
+                <div
+                    style="background: var(--dash-bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--dash-border);">
+                    <h4 style="margin-top: 0; color: var(--dash-success);">Cleaning in Progress (2)</h4>
+
+                    <div
+                        style="background: var(--dash-bg-main); border: 1px solid var(--dash-success); border-left-width: 4px; padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong>Bake - Independent</strong>
+                            <span style="font-size: 0.8rem; color: var(--dash-text-secondary);">Tech: Dave R.</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--dash-text-secondary); margin-bottom: 0;">Oven cycle
+                            started 2 hrs ago.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Tech Management -->
+        <section id="admin-techs" class="dash-section">
+            <div class="dash-section-title">Technician Roster</div>
+
+            <div class="dash-card">
+                <div class="dash-table-container">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Technician</th>
+                                <th>Assigned Van</th>
+                                <th>Current Status</th>
+                                <th>Jobs Today</th>
+                                <th>Certifications</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Mike S.</strong></td>
+                                <td>Van #42 (Heavy Duty)</td>
+                                <td><span class="dash-badge info">Driving</span></td>
+                                <td>3 / 5</td>
+                                <td>Level 3 Thermal Tech</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dave R.</strong></td>
+                                <td>Van #11 (Standard)</td>
+                                <td><span class="dash-badge success">On Site - Baking</span></td>
+                                <td>2 / 4</td>
+                                <td>Level 2 Tech</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sarah J.</strong></td>
+                                <td>Van #09 (Emergency)</td>
+                                <td><span class="dash-badge warning">Idle - Yard</span></td>
+                                <td>0 / 2</td>
+                                <td>Level 3 Master Tech</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Van Tracking -->
+        <section id="admin-vans" class="dash-section">
+            <div class="dash-section-title">Live Fleet Tracking</div>
+
+            <div class="dash-card dash-map-card">
+                <div class="dash-map-sidebar">
+                    <div
+                        style="padding: 1rem; border-bottom: 1px solid var(--dash-border); cursor: pointer; background: var(--dash-bg-card-hover);">
+                        <strong>Van #42 (Mike S.)</strong><br />
+                        <span style="font-size: 0.85rem; color: var(--dash-success);">Moving - 55mph</span>
+                    </div>
+                    <div style="padding: 1rem; border-bottom: 1px solid var(--dash-border); cursor: pointer;">
+                        <strong>Van #11 (Dave R.)</strong><br />
+                        <span style="font-size: 0.85rem; color: var(--dash-warning);">Stationary - Independent
+                            Yard</span>
+                    </div>
+                </div>
+                <div id="admin-map" class="dash-map-area"></div>
+            </div>
+        </section>
+
+        <!-- 7. Diagnostic Center -->
+        <section id="admin-diagnostic" class="dash-section">
+            <div class="dash-section-title">Flow Test Data Entry</div>
+            <p style="color: var(--dash-text-secondary); margin-bottom: 2rem;">Technicians: Input final flow test
+                readings
+                here to generate compliance certificates for the client.</p>
+
+            <div class="dash-grid">
+                <div class="dash-card" style="grid-column: span 2;">
+                    <form>
+                        <div class="dash-grid" style="gap: 1.5rem; margin-bottom: 0;">
+                            <div class="dash-form-group">
+                                <label class="dash-label">Select Job / Unit</label>
+                                <select class="dash-select">
+                                    <option>JOB-9920 : TRK-109 (Midwest Freight)</option>
+                                    <option>JOB-9918 : EXC-45 (Apex Construction)</option>
+                                </select>
+                            </div>
+                            <div class="dash-form-group">
+                                <label class="dash-label">Cleaning Method Used</label>
+                                <select class="dash-select">
+                                    <option>Thermal Bake + Pneumatic</option>
+                                    <option>Pneumatic Only (Air Sweep)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="dash-form-row-2">
+                            <div>
+                                <h4 style="margin-top: 0; color: var(--dash-warning);">Pre-Clean Flow (inHg)</h4>
+                                <input type="number" step="0.1" class="dash-input" placeholder="e.g., 2.4">
+                            </div>
+                            <div>
+                                <h4 style="margin-top: 0; color: var(--dash-success);">Post-Clean Flow (inHg)</h4>
+                                <input type="number" step="0.1" class="dash-input" placeholder="e.g., 0.4">
+                            </div>
+                        </div>
+
+                        <div class="dash-form-group">
+                            <label class="dash-label">Visual Inspection Notes (Cracks, Melt, Ash Plugs)</label>
+                            <textarea class="dash-textarea" rows="3"></textarea>
+                        </div>
+
+                        <div class="btn-center-wrapper">
+                            <button type="button" class="dash-btn dash-btn-primary">Generate PDF & Sync to Client</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Compliance Management -->
+        <section id="admin-compliance" class="dash-section">
+            <div class="dash-section-title">Compliance & Certificates</div>
+
+            <div class="dash-card">
+                <div class="dash-card-header">
+                    <h3 class="dash-card-title">Generated Certificates</h3>
+                </div>
+                <div class="dash-table-container">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Cert ID</th>
+                                <th>Customer</th>
+                                <th>Unit ID</th>
+                                <th>Issue Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#CERT-10992</td>
+                                <td>Midwest Freight</td>
+                                <td>TRK-109</td>
+                                <td>Oct 14, 2026</td>
+                                <td><span class="dash-badge success">Valid</span></td>
+                                <td><button class="dash-text-btn">Revoke/Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>#CERT-10991</td>
+                                <td>Apex Construction</td>
+                                <td>EXC-45</td>
+                                <td>Oct 13, 2026</td>
+                                <td><span class="dash-badge success">Valid</span></td>
+                                <td><button class="dash-text-btn">Revoke/Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Analytics -->
+        <section id="admin-analytics" class="dash-section">
+            <div class="dash-section-title">Business Analytics</div>
+
+            <div class="dash-grid" style="gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Service Volume (Monthly)</h3>
+                    <div style="position: relative; height: 260px; width: 100%;">
+                        <canvas id="admin-chart-1"></canvas>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Revenue by Service Type</h3>
+                    <div style="position: relative; height: 260px; width: 100%;">
+                        <canvas id="admin-chart-2"></canvas>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Technician Productivity</h3>
+                    <div style="position: relative; height: 260px; width: 100%;">
+                        <canvas id="admin-chart-3"></canvas>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Operations Efficiency (Avg Job Time)</h3>
+                    <div style="position: relative; height: 260px; width: 100%;">
+                        <canvas id="admin-chart-4"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Notifications -->
+        <section id="admin-notifications" class="dash-section">
+            <div class="dash-section-title">Dispatch Alerts</div>
+            <div class="dash-card">
+                <div
+                    style="background: var(--dash-accent-light); border-left: 4px solid var(--dash-danger); padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                    <strong style="color: var(--dash-text-primary);"><i data-lucide="alert-triangle"
+                            style="width: 16px; height: 16px; margin-right: 0.5rem;"></i>New Emergency Request</strong>
+                    <p style="margin: 0.5rem 0 0 0; font-size: 0.95rem;">Apex Construction just submitted an emergency
+                        roadside clean request for Unit EXC-45.</p>
+                </div>
+                <div
+                    style="background: var(--dash-bg-main); border-left: 4px solid var(--dash-info); padding: 1rem; border-radius: 4px;">
+                    <strong style="color: var(--dash-text-secondary);"><i data-lucide="info"
+                            style="width: 16px; height: 16px; margin-right: 0.5rem;"></i>Tech Delay</strong>
+                    <p style="margin: 0.5rem 0 0 0; font-size: 0.95rem; color: var(--dash-text-secondary);">Mike S.
+                        reported
+                        traffic delay of 15 mins to Midwest Freight yard.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Settings -->
+        <section id="admin-settings" class="dash-section">
+            <div class="dash-section-title">System Settings</div>
+            <div class="dash-card">
+                <h3 class="dash-card-title" style="margin-bottom: 1.5rem;">Global Pricing Config</h3>
+                <form style="max-width: 500px;">
+                    <div class="dash-form-group">
+                        <label class="dash-label">Standard Air Clean Base Price ($)</label>
+                        <input type="number" class="dash-input" value="250">
+                    </div>
+                    <div class="dash-form-group">
+                        <label class="dash-label">Premium Bake Base Price ($)</label>
+                        <input type="number" class="dash-input" value="525">
+                    </div>
+                    <div class="dash-form-group">
+                        <label class="dash-label">Emergency Callout Surcharge ($)</label>
+                        <input type="number" class="dash-input" value="150">
+                    </div>
+                    <div class="btn-center-wrapper">
+                        <button type="button" class="dash-btn dash-btn-primary">Update Pricing Schema</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+    <script src="dashboard-charts.js"></script>
+</body>
+
+</html>
