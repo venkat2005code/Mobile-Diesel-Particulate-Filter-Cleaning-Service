@@ -246,7 +246,7 @@ html[dir="rtl"] .dash-main {
 }
 
 .mobile-menu-toggle {
-    display: none;
+    display: none !important;
 }
 
 /* Content Container */
@@ -278,6 +278,14 @@ html {
 /* ==========================================================================
    Dashboard UI Components (Cards, Tables, Forms, Timelines)
    ========================================================================== */
+.dash-section-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--dash-text-primary);
+    margin-bottom: 2rem;
+}
+
 .dash-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -608,7 +616,7 @@ html[dir="rtl"] .timeline-dot {
 
 @media (max-width: 768px) {
     .mobile-menu-toggle {
-        display: flex;
+        display: flex !important;
     }
 
     .dash-sidebar {

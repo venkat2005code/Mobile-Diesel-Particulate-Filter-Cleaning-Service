@@ -94,6 +94,8 @@
                     </li>
                     <li><a href="about.html" class="nav-link">About</a></li>
                     <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
                     <li><a href="contact.html" class="nav-link">Contact</a></li>
                     <li class="dropdown">
                         <a href="index.html#dashboard" class="nav-link">Dashboard <i data-lucide="chevron-down"
@@ -108,9 +110,19 @@
             </nav>
 
             <!-- Hamburger (mobile only) -->
-            <button class="hamburger-btn" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
-                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="mobile-nav">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
             </button>
 
             <div class="header-actions">
@@ -120,7 +132,7 @@
                 <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
                     <i data-lucide="sun"></i>
                 </button>
-                <a href="#estimator" class="btn btn-primary">Book Now</a>
+                <a href="login.html" class="btn btn-primary">Sign In</a>
             </div>
         </div>
     </header>
@@ -254,49 +266,76 @@
         </div>
     </section>
 
-    <!-- 5. Testimonials -->
-    <section class="testimonials" style="padding: 5rem 2rem; background: var(--bg-surface);">
+    
+    <!-- Custom Process Section Added -->
+    <section class="how-it-works" style="padding: 5rem 2rem; background: var(--bg-surface);">
         <div class="container">
             <div class="section-header center">
-                <h2>Word on the Highway</h2>
-                <p>What other owner-operators say about Purific.</p>
+                <h2>How Our Mobile Service Works</h2>
+                <p>A seamless, end-to-end process designed to eliminate downtime.</p>
+            </div>
+            
+            <div class="process-grid" style="grid-template-columns: repeat(4, 1fr); text-align: center; margin-bottom: 4rem;">
+                <div class="flow-step" style="position: relative;">
+                    <div style="width: 60px; height: 60px; background: var(--accent-primary); color: #0f141a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1rem;">1</div>
+                    <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Book & Dispatch</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Use our estimator or call us. We dispatch a mobile cleaning unit to your exact location, whether it's a yard, driveway, or truck stop.</p>
+                </div>
+                <div class="flow-step" style="position: relative;">
+                    <div style="width: 60px; height: 60px; background: var(--accent-primary); color: #0f141a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1rem;">2</div>
+                    <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Initial Diagnostics</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">We perform a pre-clean flow test and structural inspection to benchmark your DPF's current restriction levels.</p>
+                </div>
+                <div class="flow-step" style="position: relative;">
+                    <div style="width: 60px; height: 60px; background: var(--accent-primary); color: #0f141a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1rem;">3</div>
+                    <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Deep Cleaning</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Using pneumatic blasts and high-temperature thermal baking, we remove up to 99% of compacted soot and ash.</p>
+                </div>
+                <div class="flow-step" style="position: relative;">
+                    <div style="width: 60px; height: 60px; background: var(--accent-primary); color: #0f141a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1rem;">4</div>
+                    <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Certification</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">A final flow test is conducted. Results are immediately synced, and you're ready to get back on the road.</p>
+                </div>
             </div>
 
-            <div class="process-grid">
-                <div class="glass-panel" style="padding: 2rem;">
-                    <div style="display: flex; color: var(--accent-primary); margin-bottom: 1rem;">
-                        <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i
-                            data-lucide="star"></i><i data-lucide="star"></i>
-                    </div>
-                    <p style="font-style: italic; margin-bottom: 1.5rem;">"My Peterbilt was throwing codes and burning
-                        fuel. Purific showed up at the TA truck stop while I slept, baked the filter, and I was back on
-                        the road by morning. Saved my week."</p>
-                    <strong>- Dave R., Flatbed Owner-Op</strong>
+            <div class="process-grid" style="grid-template-columns: 1fr 1fr; align-items: center; background: var(--bg-dark); border-radius: var(--border-radius); overflow: hidden;">
+                <div style="padding: 3rem;">
+                    <h3 style="font-size: 2rem; margin-bottom: 1.5rem;">The Benefits of Going Mobile</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start;">
+                            <i data-lucide="clock" style="color: var(--accent-primary); flex-shrink: 0; width: 24px; height: 24px;"></i>
+                            <div>
+                                <strong style="font-size: 1.1rem; display: block; margin-bottom: 0.25rem;">Zero Transit Time</strong>
+                                <span style="color: var(--text-secondary);">No need to detach your trailer or tow your rig to a dealership.</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start;">
+                            <i data-lucide="shield-check" style="color: var(--accent-primary); flex-shrink: 0; width: 24px; height: 24px;"></i>
+                            <div>
+                                <strong style="font-size: 1.1rem; display: block; margin-bottom: 0.25rem;">Dealership Quality, On-Site</strong>
+                                <span style="color: var(--text-secondary);">Our trucks carry the exact same industrial-grade baking kilns and pneumatic sweepers used by OEMs.</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; gap: 1rem; margin-bottom: 0; align-items: flex-start;">
+                            <i data-lucide="dollar-sign" style="color: var(--accent-primary); flex-shrink: 0; width: 24px; height: 24px;"></i>
+                            <div>
+                                <strong style="font-size: 1.1rem; display: block; margin-bottom: 0.25rem;">Massive ROI</strong>
+                                <span style="color: var(--text-secondary);">By avoiding tow fees and 3-5 days of lost revenue, the service pays for itself immediately.</span>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="glass-panel" style="padding: 2rem;">
-                    <div style="display: flex; color: var(--accent-primary); margin-bottom: 1rem;">
-                        <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i
-                            data-lucide="star"></i><i data-lucide="star"></i>
-                    </div>
-                    <p style="font-style: italic; margin-bottom: 1.5rem;">"Local Kenworth dealer quoted me 4 days and
-                        $3,000 for a replacement. Purific cleaned it in my driveway for a fraction of that. Honest guys,
-                        great service."</p>
-                    <strong>- Mike S., Regional Hauler</strong>
-                </div>
-                <div class="image-placeholder-wrapper" style="min-height: 200px;">
-                    <img src="https://plus.unsplash.com/premium_photo-1752089140057-42d5c7ce2cb1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWJvdXQlMjBQdXJpZmljLnxlbnwwfHwwfHx8MA%3D%3D"
-                        alt="Happy Trucker" class="unsplash-placeholder">
-                </div>
+                <div style="height: 100%; min-height: 400px; background-image: url('home2_mobile_service_1782975098810.png'); background-size: cover; background-position: center;"></div>
             </div>
         </div>
     </section>
-
-    <!-- 6. Direct CTA -->
+<!-- 6. Direct CTA -->
     <section class="cta-section"
         style="padding: 6rem 2rem; background: linear-gradient(135deg, #1e293b, #0f172a); text-align: center; border-top: 1px solid var(--border-color); color: #ffffff;">
         <div class="container">
             <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: #ffffff;">Get Back on the Road Fast.</h2>
-            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: rgba(255, 255, 255, 0.85);">Call our 24/7 dispatch line
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: rgba(255, 255, 255, 0.85);">Call our 24/7 dispatch
+                line
                 or schedule your driveway service online.</p>
             <div class="btn-center-wrapper">
                 <a href="tel:18003732532" class="btn btn-secondary btn-large"
@@ -366,6 +405,8 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+                        <li><a href="blog.html" class="nav-link">Blog</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
@@ -404,9 +445,11 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
         <ul class="mobile-nav-list">
             <li><a href="index.html">Home 1 - Fleet</a></li>
-            <li><a href="home2.html" class="active">Home 2 - Owner Operator</a></li>
+            <li><a href="home2.html">Home 2 - Owner Operator</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+            <li><a href="blog.html" class="nav-link">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a href="user-dashboard.html">User Dashboard</a></li>
             <li><a href="admin-dashboard.html">Admin Dashboard</a></li>

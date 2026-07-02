@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | Premium Fleet Maintenance</title>
+    <meta name="description"
+        content="Explore our comprehensive mobile DPF cleaning services including thermal baking, pneumatic purging, and emergency roadside response.">
+
+    <!-- Google Fonts: Outfit (Headings) and Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero-services {
+            min-height: 50vh;
+            padding: 10rem 2rem 4rem;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-surface) 100%);
+            text-align: center;
+        }
+
+        .services-overview {
+            padding: var(--section-pad);
+            background-color: var(--bg-surface);
+        }
+
+        .services-grid-large {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-tier-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--trans-med);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-tier-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .service-tier-card.featured {
+            border-color: var(--accent-primary);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, var(--bg-dark) 100%);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-primary);
+            color: #fff;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tier-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-secondary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .service-tier-card.featured .tier-icon {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-primary);
+        }
+
+        .tier-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .service-tier-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-tier-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .service-features li svg {
+            color: #10b981;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--bg-dark);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .services-grid-large {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+  <path d="M12 2L4 5v7c0 5 7 9.5 8 10V2z" fill="currentColor" stroke="none" />
+  <line x1="13.5" y1="5" x2="19" y2="5" stroke-width="1.5" opacity="0.8" />
+  <line x1="13.5" y1="8" x2="20" y2="8" stroke-width="1.5" opacity="0.6" />
+  <line x1="13.5" y1="11" x2="20" y2="11" stroke-width="1.5" opacity="0.4" />
+  <line x1="13.5" y1="14" x2="18.5" y2="14" stroke-width="1.5" opacity="0.3" />
+  <line x1="13.5" y1="17" x2="16" y2="17" stroke-width="1.5" opacity="0.2" />
+  <line x1="13.5" y1="20" x2="14" y2="20" stroke-width="1.5" opacity="0.1" />
+</svg>
+                <span class="logo-text">Purific</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="dropdown">
+                        <a href="index.html" class="nav-link">Home <i data-lucide="chevron-down"
+                                class="dropdown-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home 1 - Fleet</a></li>
+                            <li><a href="home2.html">Home 2 - Owner Operator</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li class="dropdown">
+                        <a href="index.html#dashboard" class="nav-link">Dashboard <i data-lucide="chevron-down"
+                                class="dropdown-icon"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="user-dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <!-- Hamburger (mobile only) -->
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <div class="header-actions">
+                <button id="lang-toggle" class="icon-btn" aria-label="Toggle Layout Direction (LTR/RTL)">
+                    LTR
+                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i data-lucide="sun"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary">Sign In</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background-image: url('pricing_hero_1782976051119.png'); background-position: center;">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content" style="margin: 0 auto;">
+            <h1 class="hero-title" style="font-size: 3.5rem; margin-bottom: 1rem;">Transparent <span class="highlight">Pricing</span></h1>
+            <p class="hero-subtitle" style="max-width: 700px; margin: 0 auto;">Clear, upfront costs for our mobile DPF cleaning services. No hidden fees, just reliable service.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Grid -->
+    <section class="service-tiers" style="padding: 5rem 2rem; background: var(--bg-surface);">
+        <div class="container">
+            <div class="section-header center">
+                <h2>Our Service Packages</h2>
+            </div>
+            
+            <div class="process-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="glass-panel" style="padding: 2.5rem 2rem; position: relative; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Standard Air Sweep</h3>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--text-primary); margin-bottom: 0.5rem;">$299</div>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Per filter. Preventative maintenance for lightly loaded filters.</p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 2rem; flex: 1;">
+                        <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--dash-success); width: 16px; margin-right: 0.5rem;"></i> High-velocity pneumatic blast</li>
+                        <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--dash-success); width: 16px; margin-right: 0.5rem;"></i> Removes up to 60% of ash</li>
+                        <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--dash-success); width: 16px; margin-right: 0.5rem;"></i> 2-Hour turnaround</li>
+                    </ul>
+                    <a href="login.html" class="btn btn-secondary" style="width: 100%; text-align: center;">Sign In</a>
+                </div>
+                
+                <div class="glass-panel" style="padding: 2.5rem 2rem; position: relative; border: 2px solid var(--accent-primary); transform: scale(1.05); z-index: 10; display: flex; flex-direction: column;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--accent-primary); color: #0f141a; padding: 0.25rem 1rem; border-radius: 20px; font-weight: 600; font-size: 0.85rem;">Most Popular</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Premium Thermal Bake</h3>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--text-primary); margin-bottom: 0.5rem;">$499</div>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Per filter. Complete restoration for heavily soot-loaded filters.</p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 2rem; flex: 1;">
+                        <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--dash-success); width: 16px; margin-right: 0.5rem;"></i> Full thermal oxidation</li>
+                        <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--dash-success); width: 16px; margin-right: 0.5rem;"></i> Removes 99% of soot & ash</li>
+                        <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--dash-success); width: 16px; margin-right: 0.5rem;"></i> Post-clean flow certification</li>
+                    </ul>
+                    <a href="contact.html#quote" class="btn btn-primary" style="width: 100%; text-align: center;">Book Premium</a>
+                </div>
+                
+                <div class="glass-panel" style="padding: 2.5rem 2rem; position: relative; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Fleet Management</h3>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--text-primary); margin-bottom: 0.5rem;">Custom</div>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Volume pricing for fleets of 10+ vehicles.</p>
+                    <ul style="list-style: none; padding: 0; margin-bottom: 2rem; flex: 1;">
+                        <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--dash-success); width: 16px; margin-right: 0.5rem;"></i> Scheduled maintenance plans</li>
+                        <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--dash-success); width: 16px; margin-right: 0.5rem;"></i> Dedicated account manager</li>
+                        <li style="margin-bottom: 0.5rem;"><i data-lucide="check" style="color: var(--dash-success); width: 16px; margin-right: 0.5rem;"></i> Advanced dashboard analytics</li>
+                    </ul>
+                    <a href="contact.html#quote" class="btn btn-secondary" style="width: 100%; text-align: center;">Request Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Section 3: Cost Comparison -->
+    <section class="cost-comparison" style="padding: 5rem 2rem; background: var(--bg-dark);">
+        <div class="container">
+            <div class="section-header center">
+                <h2>Mobile vs. Dealership</h2>
+                <p>See why the industry is shifting away from traditional dealership cleans.</p>
+            </div>
+            
+            <div style="overflow-x: auto; margin-top: 3rem;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; background: var(--bg-surface); border-radius: var(--border-radius); overflow: hidden;">
+                    <thead style="background: var(--accent-primary); color: #0f141a;">
+                        <tr>
+                            <th style="padding: 1.5rem;">Feature</th>
+                            <th style="padding: 1.5rem;">Purific Mobile</th>
+                            <th style="padding: 1.5rem;">Typical Dealership</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 1.5rem; font-weight: bold;">Downtime</td>
+                            <td style="padding: 1.5rem; color: var(--dash-success);"><i data-lucide="check" style="width:16px; margin-right:5px;"></i> Hours (Same Day)</td>
+                            <td style="padding: 1.5rem; color: var(--dash-danger);"><i data-lucide="x" style="width:16px; margin-right:5px;"></i> 3 to 7 Days</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 1.5rem; font-weight: bold;">Towing Required?</td>
+                            <td style="padding: 1.5rem; color: var(--dash-success);"><i data-lucide="check" style="width:16px; margin-right:5px;"></i> No (We come to you)</td>
+                            <td style="padding: 1.5rem; color: var(--dash-danger);"><i data-lucide="x" style="width:16px; margin-right:5px;"></i> Yes (If in derate)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 1.5rem; font-weight: bold;">Filter Tracking</td>
+                            <td style="padding: 1.5rem; color: var(--dash-success);"><i data-lucide="check" style="width:16px; margin-right:5px;"></i> Live Digital Dashboard</td>
+                            <td style="padding: 1.5rem; color: var(--dash-danger);"><i data-lucide="x" style="width:16px; margin-right:5px;"></i> Paper Invoices</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1.5rem; font-weight: bold;">Hidden Fees</td>
+                            <td style="padding: 1.5rem; color: var(--dash-success);"><i data-lucide="check" style="width:16px; margin-right:5px;"></i> Flat Rate Pricing</td>
+                            <td style="padding: 1.5rem; color: var(--dash-danger);"><i data-lucide="x" style="width:16px; margin-right:5px;"></i> High Markup / Replacements</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: ROI Calculator / Savings -->
+    <section class="roi-savings" style="padding: 5rem 2rem; background: var(--bg-surface);">
+        <div class="container">
+            <div class="process-grid" style="grid-template-columns: 1fr 1fr; align-items: center;">
+                <div>
+                    <h2 style="margin-bottom: 1.5rem;">Calculate Your ROI</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">Our premium bake is $499. But the true savings lie in the elimination of downtime and logistics costs. A typical owner-operator saves over $2,500 per incident compared to a dealership visit.</p>
+                    
+                    <div style="background: var(--bg-dark); padding: 1.5rem; border-radius: var(--border-radius); margin-bottom: 1rem; border-left: 4px solid var(--accent-primary);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Average Towing Fee Saved</span>
+                            <span style="font-weight: bold; color: var(--dash-success);">+$600</span>
+                        </div>
+                    </div>
+                    <div style="background: var(--bg-dark); padding: 1.5rem; border-radius: var(--border-radius); border-left: 4px solid var(--accent-primary);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Lost Revenue Saved (3 Days)</span>
+                            <span style="font-weight: bold; color: var(--dash-success);">+$3,000</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="height: 100%; min-height: 400px; background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=900&auto=format&fit=crop&q=60'); background-size: cover; background-position: center; border-radius: var(--border-radius);"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Fleet Volume Pricing -->
+    <section class="fleet-pricing" style="padding: 5rem 2rem; background: var(--bg-dark); text-align: center;">
+        <div class="container">
+            <i data-lucide="truck" style="width: 48px; height: 48px; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+            <h2 style="margin-bottom: 1.5rem;">Volume Pricing for Enterprise Fleets</h2>
+            <p style="max-width: 700px; margin: 0 auto 3rem; color: var(--text-secondary);">Managing more than 10 vehicles? We offer customized tier pricing, dedicated weekend dispatching, and API integration into your existing fleet management software.</p>
+            <a href="contact.html#quote" class="btn btn-primary btn-large">Contact Enterprise Sales</a>
+        </div>
+    </section>
+
+    <!-- Section 6: Pricing FAQ -->
+    <section class="pricing-faq" style="padding: 5rem 2rem; background: var(--bg-surface);">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-header center">
+                <h2>Pricing FAQ</h2>
+            </div>
+            
+            <div style="border: 1px solid var(--border-color); border-radius: var(--border-radius); overflow: hidden;">
+                <div style="border-bottom: 1px solid var(--border-color); padding: 1.5rem; background: var(--bg-dark);">
+                    <h4 style="margin: 0 0 0.5rem 0;">Are there any travel or mileage fees?</h4>
+                    <p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">Our standard pricing includes dispatch to any location within a 50-mile radius of our HQ. Extended travel may incur a flat rate $50 fee.</p>
+                </div>
+                <div style="border-bottom: 1px solid var(--border-color); padding: 1.5rem; background: var(--bg-dark);">
+                    <h4 style="margin: 0 0 0.5rem 0;">Do you charge for removal and installation?</h4>
+                    <p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">No. R&I (removal and installation) labor is fully included in our flat-rate pricing. No hidden labor hours.</p>
+                </div>
+                <div style="padding: 1.5rem; background: var(--bg-dark);">
+                    <h4 style="margin: 0 0 0.5rem 0;">What if the filter is cracked or unrecoverable?</h4>
+                    <p style="color: var(--text-secondary); margin: 0; font-size: 0.95rem;">If our initial diagnostic flow test reveals a cracked ceramic substrate that cannot be cleaned, we do not charge you for a cleaning cycle, only a $99 diagnostic call-out fee.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col brand-col">
+                <a href="index.html" class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                        <path d="M12 2L4 5v7c0 5 7 9.5 8 10V2z" fill="currentColor" stroke="none" />
+                        <line x1="13.5" y1="5" x2="19" y2="5" stroke-width="1.5" opacity="0.8" />
+                        <line x1="13.5" y1="8" x2="20" y2="8" stroke-width="1.5" opacity="0.6" />
+                        <line x1="13.5" y1="11" x2="20" y2="11" stroke-width="1.5" opacity="0.4" />
+                        <line x1="13.5" y1="14" x2="18.5" y2="14" stroke-width="1.5" opacity="0.3" />
+                        <line x1="13.5" y1="17" x2="16" y2="17" stroke-width="1.5" opacity="0.2" />
+                        <line x1="13.5" y1="20" x2="14" y2="20" stroke-width="1.5" opacity="0.1" />
+                    </svg>
+                    <span class="logo-text">Purific</span>
+                </a>
+                <p class="brand-desc">The industry standard in mobile diesel particulate filter cleaning and fleet maintenance services.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect width="4" height="12" x="2" y="9"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col links-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact-col">
+                <h4>Contact Info</h4>
+                <p><i data-lucide="phone"></i> 1-800-DPF-CLEAN</p>
+                <p><i data-lucide="mail"></i> service@purific.com</p>
+                <p><i data-lucide="map-pin"></i> 100 Clean Air Blvd, Suite 250, Los Angeles, CA 90025</p>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h4>Newsletter</h4>
+                <p class="newsletter-desc">Subscribe to get fleet optimization strategies and DPF care updates directly to your inbox.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email address">
+                    <button type="submit" class="newsletter-btn" aria-label="Subscribe">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 Purific Services. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay" aria-hidden="true"></div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home 1 - Fleet</a></li>
+            <li><a href="home2.html">Home 2 - Owner Operator</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+            <li><a href="user-dashboard.html">User Dashboard</a></li>
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -25,11 +25,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 1b. Theme Toggle (Light/Dark)
     const themeToggleBtn = document.getElementById('theme-toggle');
+    
+    // Check saved theme
+    const savedTheme = localStorage.getItem('purific-theme');
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+    }
+    
     if (themeToggleBtn) {
+        // Update icon based on current mode on load
+        const isLight = document.body.classList.contains('light-mode');
+        themeToggleBtn.innerHTML = isLight ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
+        if (window.lucide) lucide.createIcons();
+
         themeToggleBtn.addEventListener('click', () => {
             document.body.classList.toggle('light-mode');
-            const isLight = document.body.classList.contains('light-mode');
-            themeToggleBtn.innerHTML = isLight ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
+            const isLightNow = document.body.classList.contains('light-mode');
+            localStorage.setItem('purific-theme', isLightNow ? 'light' : 'dark');
+            themeToggleBtn.innerHTML = isLightNow ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
             if (window.lucide) lucide.createIcons();
         });
     }
@@ -178,3 +191,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+    // Active Nav Link Logic
+    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-list a');
+    navLinks.forEach(link => {
+        const linkPath = link.getAttribute('href');
+        if (linkPath === currentPath) {
+            link.classList.add('active');
+        }
+    });

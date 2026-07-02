@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Purific</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <div class="auth-page-layout" style="background-image: url('auth_bg.png');">
+        
+        <div class="auth-panel-glass" style="max-width: 550px;">
+            <div class="auth-toggles-top">
+                <button id="lang-toggle" class="icon-btn" aria-label="Toggle Layout Direction (LTR/RTL)">LTR</button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i data-lucide="sun"></i>
+                </button>
+            </div>
+
+            <a href="index.html" class="auth-panel-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="logo-icon" style="color: var(--accent-primary);">
+                    <path d="M12 2L4 5v7c0 5 7 9.5 8 10V2z" fill="currentColor" stroke="none" />
+                    <line x1="13.5" y1="5" x2="19" y2="5" stroke-width="1.5" opacity="0.8" />
+                    <line x1="13.5" y1="8" x2="20" y2="8" stroke-width="1.5" opacity="0.6" />
+                    <line x1="13.5" y1="11" x2="20" y2="11" stroke-width="1.5" opacity="0.4" />
+                </svg>
+                Purific
+            </a>
+            
+            <div class="auth-panel-header">
+                <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Create Your Account</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Join Purific to manage your fleet maintenance.</p>
+            </div>
+
+            <form action="user-dashboard.html">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+                    <div class="auth-form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="John" required>
+                    </div>
+                    <div class="auth-form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Doe" required>
+                    </div>
+                </div>
+                
+                <div class="auth-form-group">
+                    <label>Company / Fleet Name</label>
+                    <input type="text" placeholder="Acme Transport" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="manager@fleet.com" required>
+                </div>
+                
+                <div class="auth-form-group">
+                    <label>Create Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+
+                <div style="display: flex; justify-content: flex-start; align-items: center; margin-bottom: 1.5rem; margin-top: 0.5rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" style="accent-color: var(--accent-primary);" required> 
+                        I agree to the Terms of Service
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.2rem; font-size: 1.1rem; justify-content: center;" onclick="event.preventDefault(); window.location.href='user-dashboard.html';">Create Account</button>
+            </form>
+
+            <div class="auth-footer-link">
+                <p>Already have an account? <a href="login.html">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

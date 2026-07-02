@@ -30,12 +30,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 3. Theme Toggle (Light/Dark)
+    // Check saved theme first
+    const savedTheme = localStorage.getItem('purific-theme');
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+    }
+
     if (themeToggle) {
+        // Update icon on load
+        const isLight = document.body.classList.contains('light-mode');
+        themeToggle.innerHTML = isLight ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
+        if (window.lucide) lucide.createIcons();
+
         themeToggle.addEventListener('click', () => {
             document.body.classList.toggle('light-mode');
-            // Update icon visually
-            const isLight = document.body.classList.contains('light-mode');
-            themeToggle.innerHTML = isLight ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
+            const isLightNow = document.body.classList.contains('light-mode');
+            localStorage.setItem('purific-theme', isLightNow ? 'light' : 'dark');
+            themeToggle.innerHTML = isLightNow ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
             if (window.lucide) lucide.createIcons();
         });
     }
