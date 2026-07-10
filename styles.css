@@ -21,7 +21,7 @@
     --border-lighter: rgba(255, 255, 255, 0.05);
     --border-strong: rgba(255, 255, 255, 0.2);
     --input-bg: rgba(0, 0, 0, 0.2);
-    --hero-overlay: rgba(0, 0, 0, 0.8);
+    --hero-overlay: rgba(0, 0, 0, 0.4);
     --hero-highlight: var(--accent-primary);
     --header-bg: rgba(15, 20, 26, 0.85);
     --header-bg-scrolled: rgba(15, 20, 26, 0.95);
@@ -56,7 +56,7 @@ body.light-mode {
     --border-lighter: rgba(0, 0, 0, 0.05);
     --border-strong: rgba(0, 0, 0, 0.2);
     --input-bg: rgba(0, 0, 0, 0.05);
-    --hero-overlay: rgba(255, 255, 255, 0.85);
+    --hero-overlay: rgba(255, 255, 255, 0.5);
     --hero-highlight: #b45309;
     --header-bg: rgba(255, 255, 255, 0.85);
     --header-bg-scrolled: rgba(255, 255, 255, 0.95);
@@ -454,7 +454,7 @@ html[dir="rtl"] .dropdown-menu {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, var(--header-bg) 0%, var(--hero-overlay) 100%);
+    background: var(--hero-overlay);
     z-index: 1;
     pointer-events: none;
 }
@@ -501,7 +501,7 @@ html[dir="rtl"] .dropdown-menu {
     margin-bottom: 2rem;
     max-width: 650px;
     line-height: 1.6;
-    font-weight: 400;
+    font-weight: bold;
 }
 
 
@@ -1555,8 +1555,8 @@ html[dir="rtl"] .dash-table th {
 
 .auth-toggles-top {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 2rem;
+    right: 2rem;
     display: flex;
     gap: 0.5rem;
 }
