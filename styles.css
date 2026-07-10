@@ -21,7 +21,8 @@
     --border-lighter: rgba(255, 255, 255, 0.05);
     --border-strong: rgba(255, 255, 255, 0.2);
     --input-bg: rgba(0, 0, 0, 0.2);
-    --hero-overlay: rgba(0, 0, 0, 0.4);
+    --hero-overlay: rgba(0, 0, 0, 0.7);
+    --hero-text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
     --hero-highlight: var(--accent-primary);
     --header-bg: rgba(15, 20, 26, 0.85);
     --header-bg-scrolled: rgba(15, 20, 26, 0.95);
@@ -56,7 +57,8 @@ body.light-mode {
     --border-lighter: rgba(0, 0, 0, 0.05);
     --border-strong: rgba(0, 0, 0, 0.2);
     --input-bg: rgba(0, 0, 0, 0.05);
-    --hero-overlay: rgba(255, 255, 255, 0.5);
+    --hero-overlay: rgba(255, 255, 255, 0.85);
+    --hero-text-shadow: 0 4px 20px rgba(255, 255, 255, 0.9);
     --hero-highlight: #b45309;
     --header-bg: rgba(255, 255, 255, 0.85);
     --header-bg-scrolled: rgba(255, 255, 255, 0.95);
@@ -493,6 +495,7 @@ html[dir="rtl"] .dropdown-menu {
     margin-bottom: 1.25rem;
     letter-spacing: -0.025em;
     color: var(--text-primary);
+    text-shadow: var(--hero-text-shadow);
 }
 
 .hero-subtitle {
@@ -502,6 +505,7 @@ html[dir="rtl"] .dropdown-menu {
     max-width: 650px;
     line-height: 1.6;
     font-weight: bold;
+    text-shadow: var(--hero-text-shadow);
 }
 
 
